@@ -67,3 +67,12 @@ That’s what “based on what we have in the env IDs” means here: **source an
 | **Config** | Which source and scope (workspace, team, project) are chosen via **env IDs and config**, not hardcoded. |
 
 Amida is the layer between your project management tool and your AI agent: **issues in, prompts out.**
+
+---
+
+## Development
+
+- **Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS.
+- **Env:** Copy `.env.example` to `.env.local` and set `LINEAR_API_KEY` (and optionally `LINEAR_TEAM_ID`, `LINEAR_WORKSPACE_ID`). Scope is env-driven.
+- **Commands:** `npm install` → `npm run dev` (Turbopack), `npm run build`, `npm run type-check`, `npm run lint`.
+- **Structure:** `app/` (routes, layout), `components/` (UI, layout), `lib/` (adapters, prompt-generator, config, types). Adapters implement a single normalized issue shape; new platforms (Jira, Trello, etc.) plug in via the same contract.
