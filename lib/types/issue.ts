@@ -26,6 +26,7 @@ export interface NormalizedIssue {
   };
   labels: Array<{ name: string; color?: string }>;
   attachments: Array<{
+    id: string;
     title: string;
     url: string;
     subtitle?: string;

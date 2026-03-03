@@ -82,4 +82,16 @@ export class PromptGeneratorService {
       prompt: this.generatePrompt(issue),
     }));
   }
+
+  exportToJSON(prompts: GeneratedPrompt[]): string {
+    return JSON.stringify(prompts, null, 2);
+  }
+
+  exportToMarkdown(prompts: GeneratedPrompt[]): string {
+    let md = `# Generated AI Prompts from Linear\n\nTotal Issues: ${prompts.length}\n\n---\n\n`;
+    prompts.forEach((item, i) => {
+      md += `## ${i + 1}. ${item.identifier} - ${item.title}\n\n${item.prompt}\n\n---\n\n`;
+    });
+    return md;
+  }
 }
